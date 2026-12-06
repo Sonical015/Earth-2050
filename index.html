@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Earth 2050</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- left side menu -->
+        <aside class="sidebar">
+            <h2>EARTH 2050</h2>
+            <p class="menu-heading">MENU</p>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#indicators">Environment</a>
+                <a href="#simulation">Simulation</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <div class="status">
+                <p>System status</p>
+                <p>Monitoring active</p>
+            </div>
+        </aside>
+
+
+        <!-- main page -->
+        <main class="main">
+            <header class="header" id="dashboard">
+                <div>
+                    <p class="small-text">GLOBAL ENVIRONMENTAL MONITOR</p>
+                    <h1>Earth Dashboard</h1>
+                </div>
+
+                <div class="year">
+                    <p>SIMULATION YEAR</p>
+                    <h2 id="current-year">2025</h2>
+                </div>
+            </header>
+
+
+            <!-- introduction -->
+            <section class="intro">
+                <p class="small-text">THE FUTURE OF OUR PLANET</p>
+                <h2>Earth is changing. What happens next?</h2>
+                <p>
+                    Explore how human activities and environmental
+                    decisions could affect the planet by 2050.
+                </p>t
+            </section>
+
+
+            <!-- environmental data -->
+            <section id="indicators">
+                <div class="section-heading">
+                    <p class="small-text">CURRENT CONDITIONS</p>
+                    <h2>Environmental Indicators</h2>
+                </div>
+
+
+                <div class="data-grid">
+                    <div class="data-card">
+                        <p>Global Temperature Anomaly</p>
+                        <h2 id="temperature">+1.19 °C</h2>
+                        <small>NASA reference · 2025</small>
+                    </div>
+
+                    <div class="data-card">
+                        <p>Atmospheric CO2</p>
+                        <h2 id="co2">423.9 ppm</h2>
+                        <small>WMO reference · 2024</small>
+                    </div>
+
+                    <div class="data-card">
+                        <p>Global Forest Coverage</p>
+                        <h2 id="forest">32%</h2>
+                        <small>FAO reference · 2025</small>
+                    </div>
+
+                    <div class="data-card">
+                        <p>Fossil Fuel Energy Share</p>
+                        <h2 id="energy">86.6%</h2>
+                        <small>OWID reference · 2024</small>
+                    </div>
+
+                    <div class="data-card">
+                        <p>Ocean Health</p>
+                        <h2 id="ocean">72 / 100</h2>
+                        <small>Illustrative model index</small>
+                    </div>
+
+                    <div class="data-card">
+                        <p>Biodiversity</p>
+                        <h2 id="biodiversity">70 / 100</h2>
+                        <small>Illustrative model index</small>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- simulation controls -->
+            <section id="simulation">
+                <div class="section-heading">
+                    <p class="small-text">CHANGE THE VARIABLES</p>
+                    <h2>Human Impact</h2>
+                </div>
+
+                <p class="section-description">
+                    Change the values below and see how the
+                    environment might respond.
+                </p>
+
+
+                <div class="controls">
+                    <div class="control-item">
+                        <label for="renewable">
+                            Renewable Energy Investment
+                        </label>
+
+                        <input type="range" id="renewable"
+                            min="0" max="100" value="50">
+                        <span id="renewable-value">50%</span>
+                    </div>
+
+
+                    <div class="control-item">
+                        <label for="deforestation">
+                            Deforestation Pressure
+                        </label>
+
+                        <input type="range" id="deforestation"
+                            min="0" max="100" value="50">
+                        <span id="deforestation-value">50%</span>
+                    </div>
+
+
+                    <div class="control-item">
+                        <label for="pollution">
+                            Industrial Pollution
+                        </label>
+
+                        <input type="range" id="pollution"
+                            min="0" max="100" value="50">
+
+                        <span id="pollution-value">50%</span>
+                    </div>
+
+
+                    <div class="control-item">
+                        <label for="restoration">
+                            Nature Restoration
+                        </label>
+
+                        <input type="range" id="restoration"
+                            min="0" max="100" value="50">
+
+                        <span id="restoration-value">50%</span>
+                    </div>
+                </div>
+
+
+                <div class="buttons">
+                    <button id="run-simulation">
+                        Run Simulation
+                    </button>
+
+                    <button id="reset-simulation">
+                        Reset
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- results will appear here later -->
+            <section id="results">
+                <div class="section-heading">
+                    <p class="small-text">FUTURE OUTLOOK</p>
+                    <h2>Simulation Results</h2>
+                </div>
+
+                <p id="result-message">
+                    Run a simulation to see a possible future for Earth.
+                </p>
+            </section>
+
+
+            <footer id="about">
+                <p>EARTH 2050</p>
+                <p>
+                    An educational environmental simulation.
+                </p>
+                <p>
+                    Simulated results are not scientific predictions.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
