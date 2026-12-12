@@ -1,222 +1,212 @@
-// getting the sliders
-
-let renewable = document.getElementById("renewable");
-let deforestation = document.getElementById("deforestation");
-let pollution = document.getElementById("pollution");
-let restoration = document.getElementById("restoration");
-
-
-// values shown beside the sliders
-
-let renewableValue = document.getElementById("renewable-value");
-let deforestationValue = document.getElementById("deforestation-value");
-let pollutionValue = document.getElementById("pollution-value");
-let restorationValue = document.getElementById("restoration-value");
-
-
-// buttons
-
-let runButton = document.getElementById("run-simulation");
-let resetButton = document.getElementById("reset-simulation");
-
-
-// original environmental values
-
-let startingTemperature = 1.19;
-let startingCO2 = 423.9;
-let startingForest = 32;
-let startingEnergy = 86.6;
-let startingOcean = 72;
-let startingBiodiversity = 70;
-
-
-// updating slider numbers
-
-function updateSliderValues() {
-
-    renewableValue.innerText = renewable.value + "%";
-    deforestationValue.innerText = deforestation.value + "%";
-    pollutionValue.innerText = pollution.value + "%";
-    restorationValue.innerText = restoration.value + "%";
-
+* {
+  box-sizing: border-box;
 }
 
-
-// run this whenever a slider moves
-
-renewable.addEventListener("input", updateSliderValues);
-deforestation.addEventListener("input", updateSliderValues);
-pollution.addEventListener("input", updateSliderValues);
-restoration.addEventListener("input", updateSliderValues);
-
-
-// simulation function
-
-function runSimulation() {
-
-    let r = Number(renewable.value);
-    let d = Number(deforestation.value);
-    let p = Number(pollution.value);
-    let n = Number(restoration.value);
-
-
-    // calculate environmental changes
-
-    let temperatureChange =
-        (50 - r) * 0.012 +
-        d * 0.009 +
-        p * 0.006 -
-        n * 0.005;
-
-    let co2Change =
-        (50 - r) * 0.32 +
-        d * 0.20 +
-        p * 0.16 -
-        n * 0.12;
-
-    let forestChange =
-        n * 0.12 -
-        d * 0.13;
-
-    let energyChange =
-        (50 - r) * 0.30;
-
-
-    // calculate final values for 2050
-
-    let finalTemperature = startingTemperature + temperatureChange;
-    let finalCO2 = startingCO2 + co2Change;
-    let finalForest = startingForest + forestChange;
-    let finalEnergy = startingEnergy + energyChange;
-
-    let finalOcean =
-        startingOcean +
-        (50 - p) * 0.10 +
-        n * 0.08 -
-        d * 0.06;
-
-    let finalBiodiversity =
-        startingBiodiversity +
-        n * 0.15 -
-        d * 0.14 -
-        p * 0.08;
-
-
-    // keep values within reasonable display limits
-
-    finalTemperature = Math.max(0, finalTemperature);
-    finalCO2 = Math.max(0, finalCO2);
-    finalForest = Math.max(0, Math.min(100, finalForest));
-    finalEnergy = Math.max(0, Math.min(100, finalEnergy));
-    finalOcean = Math.max(0, Math.min(100, finalOcean));
-    finalBiodiversity = Math.max(0, Math.min(100, finalBiodiversity));
-
-
-    // update the dashboard
-
-    document.getElementById("temperature").innerText =
-        "+" + finalTemperature.toFixed(2) + " °C";
-
-    document.getElementById("co2").innerText =
-        finalCO2.toFixed(1) + " ppm";
-
-    document.getElementById("forest").innerText =
-        finalForest.toFixed(1) + "%";
-
-    document.getElementById("energy").innerText =
-        finalEnergy.toFixed(1) + "%";
-
-    document.getElementById("ocean").innerText =
-        Math.round(finalOcean) + " / 100";
-
-    document.getElementById("biodiversity").innerText =
-        Math.round(finalBiodiversity) + " / 100";
-
-
-    // update the year
-
-    document.getElementById("current-year").innerText = "2050";
-
-
-    // create a summary
-
-    let message = "";
-
-    if (finalTemperature < 1.8) {
-        message = "Your decisions create a relatively positive climate scenario. ";
-    }
-    else if (finalTemperature < 2.5) {
-        message = "Your decisions create a moderate climate challenge. ";
-    }
-    else {
-        message = "Your decisions create a high climate risk scenario. ";
-    }
-
-    if (finalForest > startingForest) {
-        message += "Forest coverage has increased. ";
-    }
-    else {
-        message += "Forest coverage has decreased. ";
-    }
-
-    if (finalBiodiversity > startingBiodiversity) {
-        message += "Biodiversity has improved.";
-    }
-    else {
-        message += "Biodiversity has declined.";
-    }
-
-    document.getElementById("result-message").innerText = message;
-
+body {
+  margin: 0;
+  display: flex;
+  background: #fafafa;
+  color: #222;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
 }
 
-
-// run button
-
-runButton.addEventListener("click", runSimulation);
-
-
-// reset everything
-
-function resetSimulation() {
-
-    renewable.value = 50;
-    deforestation.value = 50;
-    pollution.value = 50;
-    restoration.value = 50;
-
-    updateSliderValues();
-
-    document.getElementById("temperature").innerText =
-        "+1.19 °C";
-
-    document.getElementById("co2").innerText =
-        "423.9 ppm";
-
-    document.getElementById("forest").innerText =
-        "32%";
-
-    document.getElementById("energy").innerText =
-        "86.6%";
-
-    document.getElementById("ocean").innerText =
-        "72 / 100";
-
-    document.getElementById("biodiversity").innerText =
-        "70 / 100";
-
-    document.getElementById("current-year").innerText =
-        "2025";
-
-    document.getElementById("result-message").innerText =
-        "Run a simulation to see a possible future for Earth.";
-
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  margin: 0 0 10px;
 }
 
+p {
+  margin: 0 0 10px;
+}
 
-resetButton.addEventListener("click", resetSimulation);
+/* sidebar */
+.earth-menu {
+  width: 220px;
+  height: 100vh;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  padding: 25px 20px;
+  background: #eeeeee;
+  border-right: 1px solid #ccc;
+}
 
+.earth-menu a {
+  display: block;
+  padding: 5px 0;
+  color: #222;
+}
 
-// initialise slider labels
+.earth-menu a:hover {
+  color: #2e6b3e;
+}
 
-updateSliderValues();
+.menu-label {
+  display: block;
+  margin-bottom: 20px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.status-label {
+  display: block;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #666;
+}
+
+.status-live {
+  color: #2e6b3e;
+  font-weight: bold;
+}
+
+/* main content */
+.earth-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+section, footer {
+  padding: 35px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #2e6b3e;
+}
+
+.dash-top h1,
+.dash-top h2 {
+  font-size: 40px;
+}
+
+.year-label {
+  display: block;
+  margin-bottom: 15px;
+  color: #666;
+}
+
+.lead-in {
+  max-width: 600px;
+}
+
+.section-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* indicators */
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.reading {
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.reading p {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  margin: 5px 0;
+}
+
+.reading small {
+  color: #666;
+}
+
+/* simulation */
+.sim-note {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.lever-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 30px;
+}
+
+.lever {
+  display: block;
+}
+
+.lever input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  accent-color: #2e6b3e;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+button {
+  padding: 10px 20px;
+  border: 1px solid #2e6b3e;
+  background: #2e6b3e;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #245530;
+}
+
+#reset-simulation {
+  background: #fff;
+  color: #2e6b3e;
+}
+
+#reset-simulation:hover {
+  background: #eee;
+}
+
+#result-message {
+  margin-top: 20px;
+}
+
+footer {
+  border-bottom: none;
+  font-size: 14px;
+  color: #666;
+}
+
+/* small screens */
+@media (max-width: 700px) {
+  body {
+    display: block;
+  }
+
+  .earth-menu {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .earth-content {
+    padding: 0 20px;
+  }
+
+  .reading-grid,
+  .lever-grid {
+    grid-template-columns: 1fr;
+  }
+}
